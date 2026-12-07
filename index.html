@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LAST LIGHT: BELOW ZERO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="A post-apocalyptic first-person shooter that runs entirely in your browser.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050706'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e8a33a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/menus.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/touch.css">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" tabindex="0"></canvas>
+  <div id="fx-scan" class="fx"></div>
+  <div id="fx-rad" class="fx"></div>
+  <div id="fx-mask" class="fx"></div>
+  <div id="fx-vignette" class="fx"></div>
+  <div id="fx-lowhp" class="fx"></div>
+  <div id="fx-damage" class="fx"></div>
+  <div id="fx-grain" class="fx"></div>
+  <div id="fx-flash" class="fx"></div>
+  <div id="hud" class="hidden"></div>
+  <div id="screens"></div>
+  <div id="perf" class="hidden"></div>
+</div>
+<noscript>This game requires JavaScript and WebGL.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

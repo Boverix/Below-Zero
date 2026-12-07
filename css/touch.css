@@ -1,0 +1,27 @@
+/* Mobile touch controls */
+#touch { position: absolute; inset: 0; z-index: 20; touch-action: none; }
+#touch .t-zone { position: absolute; top: 0; bottom: 0; }
+#touch .t-move { left: 0; width: 38%; } #touch .t-look { left: 38%; right: 0; }
+#touch .t-stick { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border: 2px solid rgba(232,163,58,.55); border-radius: 50%; background: rgba(0,0,0,.25); pointer-events: none; }
+#touch .t-stick i { position: absolute; left: 35px; top: 35px; width: 40px; height: 40px; border-radius: 50%; background: rgba(232,163,58,.7); }
+#touch .tb { position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(184,180,138,.55); background: rgba(10,14,10,.5); color: #e0dcc0; font: 700 11px var(--font); letter-spacing: 1px; touch-action: none; padding: 0; }
+#touch .tb.small { width: 46px; height: 46px; font-size: 9px; } #touch .tb.on { background: rgba(232,163,58,.55); border-color: var(--amber); color: #000; }
+#touch .t-fire { right: 22px; bottom: 60px; width: 92px; height: 92px; border-color: rgba(216,56,42,.8); font-size: 14px; }
+#touch .t-aim { right: 130px; bottom: 44px; } #touch .t-jump { right: 28px; bottom: 170px; } #touch .t-reload { right: 112px; bottom: 120px; }
+#touch .t-use { right: 200px; bottom: 36px; } #touch .t-weap { right: 200px; bottom: 112px; } #touch .t-crouch { left: 24px; bottom: 24px; }
+#touch .t-light { left: 24px; top: 130px; } #touch .t-mask { left: 24px; top: 184px; } #touch .t-med { left: 24px; top: 238px; }
+#touch .t-journal { right: 24px; top: 24px; } #touch .t-pause { right: 80px; top: 24px; }
+#touch .t-rotate { display: none; position: absolute; inset: 0; background: rgba(0,0,0,.85); color: var(--amber); align-items: center; justify-content: center; text-align: center; font-size: 20px; letter-spacing: 2px; pointer-events: none; }
+@media (orientation: portrait) { #touch .t-rotate { display: flex; } }
+@media (max-height: 420px) { #touch .tb { width: 54px; height: 54px; } #touch .tb.small { width: 40px; height: 40px; } #touch .t-fire { width: 78px; height: 78px; bottom: 40px; } #touch .t-light { top: 100px; } #touch .t-mask { top: 146px; } #touch .t-med { top: 192px; } #touch .t-aim { bottom: 30px; right: 112px; } #touch .t-reload { bottom: 96px; right: 96px; } #touch .t-jump { bottom: 128px; } #touch .t-use { right: 170px; } #touch .t-weap { right: 170px; bottom: 96px; } }
+
+/* compact HUD on touch devices */
+body.touch #hud-status, body.touch #hud-slots { display: none; }
+body.touch #objective { left: 12px; top: 8px; max-width: 30vw; padding: 4px 8px; font-size: 11px; line-height: 1.25; }
+body.touch #objective .t { font-size: 8px; }
+body.touch #hud-vitals { left: 50%; top: 6px; bottom: auto; transform: translateX(-50%) scale(.6); transform-origin: top center; gap: 14px; }
+body.touch #hud-ammo { right: 12px; top: 74px; bottom: auto; transform: scale(.55); transform-origin: top right; }
+body.touch #subtitle { bottom: 6px; width: 46vw; font-size: 13px; padding: 5px 10px; }
+body.touch #toasts { top: 74px; right: 140px; font-size: 12px; }
+body.touch #boss { top: 52px; }
+body.touch #timer { top: 50px; transform: translateX(-50%) scale(.6); }

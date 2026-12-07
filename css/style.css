@@ -1,0 +1,28 @@
+/* LAST LIGHT: BELOW ZERO — base layout & screen effects */
+:root {
+  --bg: #07090a; --panel: rgba(14, 18, 16, 0.88); --line: #3a4636; --khaki: #b8b48a; --amber: #e8a33a; --red: #d8382a; --cold: #6fb4d8; --green: #7cc66a; --text: #d6d4c4; --dim: #7c8070;
+  --font: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", Impact, sans-serif;
+  --mono: "Cascadia Mono", "Consolas", "SF Mono", "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--text); font-family: var(--font); overflow: hidden; user-select: none; -webkit-user-select: none; }
+#app { position: fixed; inset: 0; background: #000; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #000; }
+.hidden { display: none !important; }
+.fx { position: absolute; inset: 0; pointer-events: none; }
+#fx-vignette { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 85%, rgba(0,0,0,0.85) 100%); }
+#fx-grain { opacity: 0.09; mix-blend-mode: overlay; background-size: 128px 128px; animation: grain 0.6s steps(6) infinite; }
+@keyframes grain { 0% { background-position: 0 0; } 20% { background-position: -30px 20px; } 40% { background-position: 50px -40px; } 60% { background-position: -70px -10px; } 80% { background-position: 20px 60px; } 100% { background-position: 0 0; } }
+#fx-damage { background: radial-gradient(ellipse at center, rgba(160,0,0,0) 30%, rgba(190,10,10,0.85) 100%); opacity: 0; transition: opacity 0.35s; }
+#fx-lowhp { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(120,0,0,0.65) 100%); opacity: 0; animation: pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.04); } }
+#fx-mask { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 28%, rgba(8,10,8,0.82) 70%, rgba(0,0,0,0.97) 100%); opacity: 0; transition: opacity 0.3s; box-shadow: inset 0 0 120px rgba(0,0,0,0.9); }
+#fx-mask::after { content: ""; position: absolute; inset: 6%; border-radius: 48% / 40%; border: 2px solid rgba(255,255,255,0.05); box-shadow: inset 0 0 40px rgba(120,200,140,0.06); }
+#fx-flash { background: #fff; opacity: 0; transition: opacity 0.12s; }
+#fx-rad { background: radial-gradient(ellipse at center, rgba(40,255,60,0) 40%, rgba(40,255,60,0.22) 100%); opacity: 0; transition: opacity 0.4s; mix-blend-mode: screen; }
+#fx-scan { background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.05) 2px 3px); opacity: 0.35; }
+.letterbox::before, .letterbox::after { content: ""; position: absolute; left: 0; right: 0; height: 11vh; background: #000; z-index: 40; }
+.letterbox::before { top: 0; } .letterbox::after { bottom: 0; }
+#perf { position: absolute; left: 8px; bottom: 6px; font: 11px var(--mono); color: #8f9; opacity: 0.8; pointer-events: none; text-shadow: 0 0 3px #000; }
+#fatal { position: absolute; inset: 0; background: #120808; color: #f88; padding: 40px; font: 14px var(--mono); z-index: 999; white-space: pre-wrap; }
+noscript { color: #fff; position: absolute; top: 40%; width: 100%; text-align: center; }
