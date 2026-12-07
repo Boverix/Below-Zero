@@ -90,7 +90,7 @@ function passive(e, dt, ctx, m, seen) {
     case 'idle': e.t += dt; e.root && 0; m.animate(e, dt, 0, 'idle'); e.yaw += Math.sin(e.anim * 0.4) * dt * 0.3;
       if (e.t > 2 + (e.uid % 4) && e.patrol) { e.state = 'patrol'; e.t = 0; pickPatrol(e, ctx); } break;
     case 'patrol': { const d = steer(e, dt, e.goal.x, e.goal.z, walk, ctx, m, 3); m.animate(e, dt, e.speedNow, 'walk'); e.t += dt; if (d < 0.8 || e.t > 14) { e.state = 'idle'; e.t = -Math.random() * 2; } break; }
-    case 'investigate': { const d = steer(e, dt, e.goal.x, e.goal.z, walk * 1.7, ctx, m, 5); m.animate(e, dt, e.speedNow, 'walk'); e.t += dt; if (d < 1.0) { e.t += dt; m.animate(e, dt, 0, 'idle'); e.yaw += dt * 1.2; if (e.t > 3.5) { e.state = 'search'; e.t = 0; e.goal.x = e.goal.x; } } else if (e.t > 12) { e.state = 'idle'; e.t = 0; } break; }
+    case 'investigate': { const d = steer(e, dt, e.goal.x, e.goal.z, walk * 1.7, ctx, m, 5); m.animate(e, dt, e.speedNow, 'walk'); e.t += dt; if (d < 1.0) { e.t += dt; m.animate(e, dt, 0, 'idle'); e.yaw += dt * 1.2; if (e.t > 3.5) { e.state = 'search'; e.t = 0; } } else if (e.t > 12) { e.state = 'idle'; e.t = 0; } break; }
     case 'search': { e.t += dt; e.hearT -= dt; if (!e.searchPt || e.t < 0.05) { e.searchPt = null; } if (e.t > 7) { e.state = 'idle'; e.t = 0; e.home.x = e.pos.x; e.home.z = e.pos.z; break; } const d = steer(e, dt, e.goal.x, e.goal.z, walk * 1.4, ctx, m, 5); m.animate(e, dt, e.speedNow, 'walk'); if (d < 1.0) { e.yaw += dt * 1.6; if (Math.random() < dt * 0.6) { e.goal.x = e.last.x + rr(-6, 6); e.goal.z = e.last.z + rr(-6, 6); e.path = null; } } break; }
     default: return false;
   }

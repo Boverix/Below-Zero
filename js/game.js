@@ -4,8 +4,8 @@ import { EffectComposer } from './vendor/postprocessing/EffectComposer.js';
 import { RenderPass } from './vendor/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from './vendor/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from './vendor/postprocessing/OutputPass.js';
-import { clamp, lerp, rr, sleep, nextFrame } from './utils.js';
-import { settings, QUALITY } from './settings.js';
+import { clamp, lerp, nextFrame } from './utils.js';
+import { settings } from './settings.js';
 import { saveSystem } from './saveSystem.js';
 import { Input } from './input.js';
 import { Materials, makeFxTextures } from './textures.js';
@@ -20,17 +20,9 @@ import { LightPool, Flashlight } from './lighting.js';
 import { INTRO, ENDING, BRIEFINGS, DOCS } from './story.js';
 import { mixinGameplay } from './gameplay.js';
 import { TouchControls, isTouchDevice } from './touch.js';
+import { viewportSize, computeStage, applyStage, setFullscreen, fullscreenToggle, isFullscreen } from './display.js';
 
-export function fullscreenToggle() {
-  const el = document.documentElement;
-  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-    const f = el.requestFullscreen || el.webkitRequestFullscreen;
-    if (f) { try { const p = f.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } }
-  } else {
-    const f = document.exitFullscreen || document.webkitExitFullscreen;
-    if (f) { try { const p = f.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ } }
-  }
-}
+export { fullscreenToggle };
 
 const DIFFS = [
   { name: 'Scout', hp: 0.75, dmg: 0.6, speed: 0.92, acc: 0.8 },
@@ -74,9 +66,11 @@ export class Game {
     this.touch = isTouchDevice() ? new TouchControls(this.input, this) : null; this.isTouch = !!this.touch; this.input.touchMode = this.isTouch; if (this.isTouch) document.body.classList.add('touch');
     this._wire();
     this.applyQuality(); this.resize();
-    window.addEventListener('resize', () => this.resize());
+    const rs = () => { this.resize(); clearTimeout(this._rsT); this._rsT = setTimeout(() => this.resize(), 300); };
+    window.addEventListener('resize', rs); window.addEventListener('orientationchange', rs);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', rs);
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.state === 'playing') this.pause(); });
-    document.addEventListener('fullscreenchange', () => this.resize());
+    document.addEventListener('fullscreenchange', rs); document.addEventListener('webkitfullscreenchange', rs);
     settings.on('change', () => { this.applyQuality(); this.resize(); });
     this.clock = performance.now();
     requestAnimationFrame((t) => this.loop(t));
@@ -137,9 +131,11 @@ export class Game {
   }
 
   resize() {
-    const w = window.innerWidth, h = window.innerHeight, q = settings.q;
-    const pr = Math.min(window.devicePixelRatio || 1, q.pixelCap) * settings.v.resScale * this.autoScale;
-    this.renderer.setPixelRatio(Math.max(0.35, pr)); this.renderer.setSize(w, h, false);
+    const vp = viewportSize(), q = settings.q, st = computeStage(vp.w, vp.h, settings.v.displayMode), w = st.w, h = st.h;
+    applyStage(st, this.isTouch); this.stage = st;
+    let pr = Math.min(window.devicePixelRatio || 1, q.pixelCap) * settings.v.resScale * this.autoScale;
+    const budget = q.pixels || 2.1e6; if (w * h * pr * pr > budget) pr = Math.sqrt(budget / (w * h));
+    this.renderer.setPixelRatio(Math.max(0.3, pr)); this.renderer.setSize(w, h, false);
     this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
     this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.weapons.resize(w / h);
     sharedUniforms.uScale.value = h * this.renderer.getPixelRatio() * 0.9;
@@ -207,7 +203,7 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ states
-  setState(s) { this.prevState = this.state; this.state = s; this.input.enabled = s === 'playing' || s === 'cinematic' || s === 'dead'; if (this.touch) this.touch.show(s === 'playing'); }
+  setState(s) { this.prevState = this.state; this.state = s; this.input.enabled = s === 'playing' || s === 'cinematic' || s === 'dead'; if (this.touch) this.touch.show(s === 'playing'); document.body.dataset.state = s; }
 
   _pauseKey() {
     if (this.state === 'playing') this.pause();
@@ -353,6 +349,7 @@ export class Game {
 
   beginLevel() {
     if (this.state !== 'ready') return;
+    if (settings.v.autoFullscreen && !isFullscreen()) setFullscreen(true);
     this.ui.hideAll(); this.ui.showHud(true); this.setState('playing'); this.audio.suspendWorld(false); this.input.fallback = false; this.input.requestLock(); this.canvas.focus();
     this.ui.refreshAmmo(); this._announceObjective();
     if (!this._started || this._startedLevel !== this.levelIndex || this._freshStart) {

@@ -17,11 +17,11 @@
 
 /* compact HUD on touch devices */
 body.touch #hud-status, body.touch #hud-slots { display: none; }
-body.touch #objective { left: 12px; top: 8px; max-width: 30vw; padding: 4px 8px; font-size: 11px; line-height: 1.25; }
+body.touch #objective { left: 12px; top: 8px; max-width: 30%; padding: 4px 8px; font-size: 11px; line-height: 1.25; }
 body.touch #objective .t { font-size: 8px; }
 body.touch #hud-vitals { left: 50%; top: 6px; bottom: auto; transform: translateX(-50%) scale(.6); transform-origin: top center; gap: 14px; }
 body.touch #hud-ammo { right: 12px; top: 74px; bottom: auto; transform: scale(.55); transform-origin: top right; }
-body.touch #subtitle { bottom: 6px; width: 46vw; font-size: 13px; padding: 5px 10px; }
+body.touch #subtitle { bottom: 6px; width: 46%; font-size: 13px; padding: 5px 10px; }
 body.touch #toasts { top: 74px; right: 140px; font-size: 12px; }
 body.touch #boss { top: 52px; }
 body.touch #timer { top: 50px; transform: translateX(-50%) scale(.6); }

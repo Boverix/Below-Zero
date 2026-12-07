@@ -5,6 +5,7 @@ import { UI } from './ui.js';
 import { Game } from './game.js';
 import { LEVELS } from './levelData.js';
 import { isTouchDevice } from './touch.js';
+import { fullscreenToggle, fullscreenSupported } from './display.js';
 
 function fatal(msg) {
   let f = document.getElementById('fatal');
@@ -34,6 +35,10 @@ function boot() {
   const unlock = () => { audio.init(); vol(); };
   window.addEventListener('pointerdown', unlock, { once: false, capture: true });
   window.addEventListener('keydown', unlock, { once: false, capture: true });
+  if (fullscreenSupported()) {
+    const fb = document.createElement('button'); fb.id = 'fs-btn'; fb.title = 'Toggle fullscreen'; fb.setAttribute('aria-label', 'Toggle fullscreen'); fb.textContent = '⛶';
+    fb.addEventListener('click', () => fullscreenToggle()); document.getElementById('app').appendChild(fb);
+  }
   game.setState('menu'); ui.show('main');
   window.__LL = { game, ui, audio, settings, input: game.input };
 }

@@ -1,6 +1,4 @@
 // On-screen touch controls: floating move stick, drag-to-look, action buttons. Active only on touch devices.
-import { settings } from './settings.js';
-
 export const isTouchDevice = () => (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && window.matchMedia('(pointer: coarse)').matches;
 
 const cap = (el, id) => { try { el.setPointerCapture(id); } catch (e) { /* synthetic or finished pointer */ } };

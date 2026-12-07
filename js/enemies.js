@@ -1,6 +1,6 @@
 // Enemy definitions, procedural rigs, pooling manager, projectiles.
 import * as THREE from 'three';
-import { rr, clamp, angleDiff, TAU } from './utils.js';
+import { rr, clamp, TAU } from './utils.js';
 import { think } from './enemyAI.js';
 
 export const ENEMY_DEFS = {

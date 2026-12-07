@@ -21,14 +21,15 @@ export const BINDING_LABELS = {
 };
 
 export const QUALITY = {
-  low:    { shadows: false, shadowMap: 512,  bloom: false, lights: 3, particles: 500,  decals: 24, texSize: 256, normalMaps: false, viewDist: 38, mist: 0,  motes: 40,  pixelCap: 1 },
-  medium: { shadows: true,  shadowMap: 512,  bloom: false, lights: 4, particles: 900,  decals: 48, texSize: 512, normalMaps: true,  viewDist: 52, mist: 8,  motes: 90,  pixelCap: 1.25 },
-  high:   { shadows: true,  shadowMap: 1024, bloom: true,  lights: 6, particles: 1600, decals: 96, texSize: 512, normalMaps: true,  viewDist: 70, mist: 16, motes: 160, pixelCap: 1.5 },
+  low:    { shadows: false, shadowMap: 512,  bloom: false, lights: 3, particles: 500,  decals: 24, texSize: 256, normalMaps: false, viewDist: 38, mist: 0,  motes: 40,  pixelCap: 1, pixels: 1.0e6 },
+  medium: { shadows: true,  shadowMap: 512,  bloom: false, lights: 4, particles: 900,  decals: 48, texSize: 512, normalMaps: true,  viewDist: 52, mist: 8,  motes: 90,  pixelCap: 1.25, pixels: 2.1e6 },
+  high:   { shadows: true,  shadowMap: 1024, bloom: true,  lights: 6, particles: 1600, decals: 96, texSize: 512, normalMaps: true,  viewDist: 70, mist: 16, motes: 160, pixelCap: 1.5, pixels: 3.7e6 },
 };
 
 const DEFAULTS = {
   quality: 'medium', adaptive: true, resScale: 1, sensitivity: 1, invertY: false,
   master: 0.8, music: 0.5, sfx: 0.9, fov: 75, difficulty: 1, showFps: false, headBob: true,
+  displayMode: 'fill', uiScale: 1, autoFullscreen: false,
   bindings: { ...DEFAULT_BINDINGS },
 };
 
@@ -53,8 +54,9 @@ class Settings extends Emitter {
     const num = (k, a, b) => { r[k] = typeof o[k] === 'number' && isFinite(o[k]) ? clamp(o[k], a, b) : d[k]; };
     const bool = (k) => { r[k] = typeof o[k] === 'boolean' ? o[k] : d[k]; };
     r.quality = QUALITY[o.quality] ? o.quality : d.quality;
-    bool('adaptive'); bool('invertY'); bool('showFps'); bool('headBob');
-    num('resScale', 0.4, 1); num('sensitivity', 0.1, 4); num('master', 0, 1); num('music', 0, 1);
+    r.displayMode = ['fill', '16:9', '16:10', '21:9', '4:3'].includes(o.displayMode) ? o.displayMode : d.displayMode;
+    bool('autoFullscreen'); bool('adaptive'); bool('invertY'); bool('showFps'); bool('headBob');
+    num('resScale', 0.4, 1); num('uiScale', 0.7, 1.5); num('sensitivity', 0.1, 4); num('master', 0, 1); num('music', 0, 1);
     num('sfx', 0, 1); num('fov', 60, 110); num('difficulty', 0, 2);
     r.difficulty = Math.round(r.difficulty);
     r.bindings = { ...DEFAULT_BINDINGS };

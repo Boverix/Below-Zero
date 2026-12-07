@@ -86,6 +86,7 @@ js/
   audio.js            procedural Web Audio engine (SFX, ambience, adaptive music, radio)
   textures.js         procedural PBR-ish textures and materials (no image assets)
   ui.js               HUD, menus, settings, journal
+  display.js          stage sizing, aspect letterbox, UI scale, fullscreen helpers
   input.js            keyboard, mouse, pointer lock, gamepad, touch, rebinding
   touch.js            on-screen touch controls (stick, look zone, buttons)
   settings.js         validated, persisted settings and quality presets
@@ -101,7 +102,7 @@ synthesised with the Web Audio API, so there are no binary assets to download.
 
 ## Graphics, performance & quality
 
-*Settings → Graphics*: quality (Low / Medium / High), resolution scale, FOV, adaptive resolution, FPS counter.
+*Settings → Graphics*: quality (Low / Medium / High), resolution scale, FOV, adaptive resolution, FPS counter, **screen shape** (fill the window edge to edge, or a 16:9 / 16:10 / 21:9 / 4:3 letterbox centred in the window), **interface scale**, and **fullscreen** (button in Settings, the Pause menu and a corner button in menus; optional auto-fullscreen when a mission starts; locks landscape on phones where the browser allows it). Layout follows the browser size live (window resize, rotation, mobile address-bar changes), and render resolution is capped by a pixel budget so 4K and high-DPI screens stay smooth.
 
 | | Low | Medium | High |
 |---|---|---|---|
